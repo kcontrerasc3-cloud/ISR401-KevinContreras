@@ -282,7 +282,7 @@
 
 	\hline
 
-	\bhdr{URL del repositorio} & \texttt{https://github.com/TU\_USUARIO/TU\_REPOSITORIO}\\
+	\bhdr{URL del repositorio} & {\scriptsize\url{https://github.com/kcontrerasc3-cloud/ISR401-KevinContreras}}\\
 
 	\hline
 
@@ -1047,211 +1047,23 @@ donde $n_i \in \{0,1,2,3,4\}$ es el nivel de la dimensión $i$ y $w_i$ su peso e
 
 % =====================================================================
 
-\ifclave
+% Bloque reservado al docente omitido de esta copia de estudiante.
 
-% =====================================================================
-
-\newpage
-
-\seccion{Para el docente: clave orientativa}
-
-
-
-La clave describe la respuesta esperada; se aceptan alternativas bien justificadas con la norma.
-
-
-
-\subseccion{T1. Conceptos aplicados al caso}
-
-
-
-\textbf{(a)} Un requisito es un enunciado que traduce o expresa una necesidad, con sus restricciones y condiciones asociadas \citep{iso29148_2018}. E7 no es requisito: describe cómo se trabaja hoy (contexto del sistema); a lo sumo es la fuente de E1 y E6. E12 no es requisito del producto: es información del proceso de IR (plan de elicitación y aprobación), que se registra en los registros del proceso o en el plan del proyecto.
-
-
-
-\textbf{(b)} StRS: necesidades de los interesados, en su lenguaje y desde la perspectiva del negocio (E1, E2). SyRS: el sistema completo, es decir sensores TL-40, red celular, servidor, software y personas; ejemplo E6, porque seguir registrando durante 8 horas sin energía depende de la batería del sensor y no solo del software (también E3). SRS: solo el software, la plataforma web y la aplicación móvil (E5, E8, E9, E10, E11).
-
-
-
-\textbf{(c)} H1 elicitación, central. H2 análisis y negociación (conflicto SMS frente a correo resuelto por acuerdo), central. H3 especificación o documentación, central. H4 validación, transversal. H5 gestión (control de cambios y análisis de impacto), transversal \citep{pohl_2025}.
-
-
-
-\subseccion{T2(a). Clasificación esperada}
-
-
-
-{\small
-
-\noindent\begin{tabularx}{\linewidth}{|C{0.05\linewidth}|L{0.32\linewidth}|L{0.18\linewidth}|Y|}
-
-	\hline
-
-	\thdr{ID} & \thdr{Tipo} & \thdr{Documento} & \thdr{Clave de la justificación}\\
-
-	\hline
-
-	E1 & Funcional (necesidad del interesado) & StRS & Necesidad en lenguaje del interesado; origina B6 y el requisito de alerta. «De inmediato» todavía no es verificable.\\
-
-	\hline
-
-	\rowcolor{rowgray} E2 & Requisito de dominio & StRS (origina requisitos de SyRS y SRS) & Regla del dominio de la salud que el sistema debe respetar; fija los umbrales de las alertas.\\
-
-	\hline
-
-	E3 & Restricción (interfaz con un sistema externo) & SyRS & Hecho tecnológico impuesto por el sensor ya comprado; condiciona la frecuencia y el protocolo de recepción.\\
-
-	\hline
-
-	\rowcolor{rowgray} E4 & Requisito de proceso (restricción del proyecto: plazo y costo) & Ninguno: plan del proyecto (se acepta StRS como restricción del proyecto) & Limita cómo se desarrolla, no lo que hace el producto.\\
-
-	\hline
-
-	E5 & Funcional & SRS & Capacidad del software, singular y verificable.\\
-
-	\hline
-
-	\rowcolor{rowgray} E6 & No funcional: fiabilidad (disponibilidad y tolerancia a fallos) & SyRS & Depende del sensor con batería y del software; nivel de sistema.\\
-
-	\hline
-
-	E7 & No es requisito (situación actual, contexto) & Ninguno: descripción del contexto & No expresa una necesidad ni una capacidad del sistema futuro.\\
-
-	\hline
-
-	\rowcolor{rowgray} E8 & No funcional: eficiencia de desempeño (comportamiento temporal y capacidad) & SRS & Medible: 3 segundos con 50 usuarios simultáneos.\\
-
-	\hline
-
-	E9 & Restricción (de diseño e implementación) & SRS & Fija la plataforma de despliegue.\\
-
-	\hline
-
-	\rowcolor{rowgray} E10 & No funcional: seguridad (autenticidad y responsabilidad) & SRS & Se acepta funcional de control de acceso si se justifica.\\
-
-	\hline
-
-	E11 & No funcional: capacidad de interacción (aprendibilidad) & SRS & Medible: 2 minutos en el primer intento.\\
-
-	\hline
-
-	\rowcolor{rowgray} E12 & No es requisito del producto (información del proceso de IR) & Ninguno: registros del proceso de IR & Planifica la elicitación y la aprobación.\\
-
-	\hline
-
-\end{tabularx}
-
-}
-
-
-
-\subseccion{T2(b). Auditoría esperada}
-
-
-
-{\small
-
-\noindent\begin{tabularx}{\linewidth}{|C{0.05\linewidth}|L{0.24\linewidth}|L{0.25\linewidth}|C{0.09\linewidth}|Y|}
-
-	\hline
-
-	\thdr{ID} & \thdr{Término o construcción} & \thdr{Característica (5.2.5)} & \thdr{SMART} & \thdr{Clave}\\
-
-	\hline
-
-	B1 & «rápido», «fácil de usar»; dos requisitos en uno & Singular, no ambiguo, verificable & S, M & Lenguaje subjetivo y enunciado compuesto (5.2.7).\\
-
-	\hline
-
-	\rowcolor{rowgray} B2 & «oportunas», «inadecuada» & No ambiguo, verificable, completo & S, M & No dice umbral, plazo, destinatario ni medio.\\
-
-	\hline
-
-	B3 & «todas», «en todo momento», «indefinidamente», «sin energía» & Factible, verificable & A, R, M & Términos de totalidad; contradice E6 (8 horas).\\
-
-	\hline
-
-	\rowcolor{rowgray} B4 & «MongoDB», «nube de AWS» & Apropiado (fija una solución de diseño) & R & Además es inconsistente con E9 (defecto de conjunto).\\
-
-	\hline
-
-	B5 & «Si es posible», «etc.» & Verificable, completo, no ambiguo & S, M & Resquicio y lista abierta (5.2.7).\\
-
-	\hline
-
-	\rowcolor{rowgray} B6 & --- & Bien formado & --- & Tiene condición, sujeto, acción, objeto y restricción (5.2.4); singular y verificable. Solo cubre el límite superior: eso es un defecto del conjunto, no del requisito.\\
-
-	\hline
-
-\end{tabularx}
-
-}
-
-
-
-\subseccion{T3. Requisitos modelo}
-
-
-
-\begin{itemize}[leftmargin=18pt,itemsep=3pt]
-
-	\item \textbf{B1a (eficiencia de desempeño, SRS, prueba):} El sistema deberá mostrar el historial de temperaturas de un establecimiento en no más de 3 segundos con 50 usuarios conectados simultáneamente.
-
-	\item \textbf{B1b (capacidad de interacción, SRS, prueba con usuarios):} El sistema deberá permitir que un responsable de vacunatorio sin capacitación previa registre una acción correctiva en no más de 2 minutos en su primer intento.
-
-	\item \textbf{B2 (funcional, SRS, prueba):} Cuando una lectura de temperatura sea menor que +2,0\,°C, el sistema deberá enviar un mensaje SMS al responsable del establecimiento en un plazo máximo de 5 minutos desde la recepción de la lectura. (Complementa a B6, que cubre el límite superior.)
-
-	\item \textbf{B3 (fiabilidad, SyRS, prueba):} El sistema deberá registrar la lectura de cada sensor cada 10 minutos durante cortes de energía eléctrica de hasta 8 horas.
-
-	\item \textbf{B5 (funcional, SRS, demostración):} El sistema deberá permitir exportar en formato CSV las lecturas de un establecimiento para el rango de fechas que el usuario elija.
-
-	\item \textbf{Nuevo (funcional, SRS, prueba):} Si el sistema no recibe lecturas de un sensor durante 30 minutos consecutivos, el sistema deberá enviar una alerta de sensor sin comunicación al responsable del establecimiento y al técnico de TIC.
-
-\end{itemize}
-
-
-
-\subseccion{T4. Sustento normativo}
-
-
-
-\textbf{(a)} Según Mannion y Keepence \citep{mannion_smart_1995}: \emph{Specific} (claro, sin ambigüedad ni términos vagos) $\rightarrow$ no ambiguo, singular y completo; \emph{Measurable} (se puede comprobar si se cumplió) $\rightarrow$ verificable; \emph{Attainable} (es físicamente posible) $\rightarrow$ factible; \emph{Realisable} (se puede lograr con los recursos y restricciones del proyecto) $\rightarrow$ factible y apropiado; \emph{Traceable} (se puede seguir desde su origen hasta su implementación) $\rightarrow$ no tiene equivalente entre las características individuales de 5.2.5; la norma la trata con los atributos de los requisitos y la gestión de la trazabilidad. Características de 5.2.5 que SMART no cubre: necesario, correcto y conforme (y apropiado, en la parte de nivel de abstracción).
-
-
-
-\textbf{(b)} Defectos aceptables: (1) inconsistencia B4--E9 (nube de AWS frente al servidor del distrito); (2) incompletitud: B6 cubre solo el límite superior y falta el inferior de E2 (+2\,°C); (3) incompletitud: no hay requisito para un sensor que deja de enviar lecturas (E3); (4) inconsistencia o falta de factibilidad B3--E6 (indefinidamente frente a 8 horas); (5) comprensibilidad: «acción correctiva», «excursión térmica» y «responsable» se usan sin glosario.
-
-
-
-\subseccion{Decisiones del docente antes de aplicar la prueba}
-
-
-
-\begin{enumerate}[leftmargin=18pt,itemsep=2pt]
-
-	\item La semana 3 del sílabo ya transcurrió: confirme la fecha de la sesión en el SGA y escríbala en la fila «Semana» de la portada.
-
-	\item El encuadre asigna a EV-PRAC-01 un peso de 1,00 en el primer corte; la guía anterior del repositorio (EV-SUM-01) decía 1,50. Esta guía usa 1,00.
-
-	\item El criterio de piso P5 aplica la regla vigente del SPA 2026--2027 (25\,\% la primera vez y CERO desde la segunda); la descripción publicada en el SGA dice CERO desde la primera vez y conviene igualarla.
-
-	\item La descripción del SGA menciona IREB CPRE FL v3.1; no se pudo verificar la versión vigente del temario, por lo que esta guía no lo cita.
-
-\end{enumerate}
-
-
-
-% =====================================================================
-
-\fi
 
 % =====================================================================
 
 
 
-\bibliographystyle{unsrtnat}
-
-\bibliography{referencias}
+% Referencias de la guía: identificación con los datos disponibles en la copia suministrada.
+\begin{thebibliography}{9}
+\bibitem{iso29148_2018} ISO/IEC/IEEE 29148:2018. Referente de ingeniería de requisitos; cláusulas 5.2.4 a 5.2.7.
+\bibitem{swebok_v4_2024} SWEBOK v4.0. Capítulo 1, Requisitos del software.
+\bibitem{iso25010_2023} ISO/IEC 25010:2023. Características de calidad del producto.
+\bibitem{pohl_2025} Pohl. Marco de la ingeniería de requisitos, capítulos 1 a 3 (referencia indicada en la guía).
+\bibitem{mannion_smart_1995} Mannion y Keepence. Requisitos SMART (referencia indicada en la guía).
+\bibitem{brookhart_2018} Brookhart (2018). Referencia citada en la rúbrica; datos bibliográficos completos no incluidos en la copia disponible.
+\bibitem{panadero_jonsson_2020} Panadero y Jonsson (2020). Referencia citada en la rúbrica; datos bibliográficos completos no incluidos en la copia disponible.
+\end{thebibliography}
 
 
 
@@ -1267,21 +1079,21 @@ La clave describe la respuesta esperada; se aceptan alternativas bien justificad
 
 \begin{center}
 	\textbf{Hoja 1 de 2}\\[6pt]
-	\includegraphics[width=0.92\linewidth,height=0.82\textheight,keepaspectratio]{hoja-01.jpg}
+	\includegraphics[width=0.92\linewidth,height=0.82\textheight,keepaspectratio]{evidencias/hoja-01.jpg}
 \end{center}
 
 \newpage
 
 \begin{center}
 	\textbf{Hoja 2 de 2}\\[6pt]
-	\includegraphics[width=0.92\linewidth,height=0.82\textheight,keepaspectratio]{hoja-01.jpg}
+	\includegraphics[width=0.92\linewidth,height=0.82\textheight,keepaspectratio]{evidencias/hoja-02.jpg}
 \end{center}
 
 \newpage
 
 \begin{center}
 	\textbf{Respaldo cuestionario EV-CUE-01 en plataforma (SGA)}\\[6pt]
-	\includegraphics[width=0.92\linewidth,height=0.75\textheight,keepaspectratio]{evidencia-ev-cue-01.png}
+	\includegraphics[width=0.92\linewidth,height=0.75\textheight,keepaspectratio]{evidencias/evidencia-ev-cue-01.png}
 \end{center}
 
 

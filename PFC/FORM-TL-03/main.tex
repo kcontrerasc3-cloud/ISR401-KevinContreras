@@ -1,0 +1,133 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx,xcolor,hyperref,tabularx,array}
+\usepackage[backend=biber,style=ieee]{biblatex}
+\addbibresource{referencias.bib}
+\hypersetup{hidelinks}
+\renewcommand{\figurename}{Figura}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\definecolor{azul}{HTML}{17365D}
+\newcommand{\dato}[2]{\par\textbf{#1:} #2}
+\begin{document}
+\begin{center}
+{\large\bfseries Universidad Técnica Estatal de Quevedo}\\[3pt]
+Facultad de Ciencias de la Computación -- Carrera de Software\\[8pt]
+{\Large\bfseries\color{azul} FORM-TL-03: Taller de casos de uso del PFC en herramienta CASE}\\[8pt]
+Sistema para la identificación temprana de dificultades académicas mediante el análisis de indicadores de rendimiento estudiantil\\[8pt]
+Contreras Chávez Kevin Germán -- Grupo de origen: CEV\\
+Ingeniería de Requerimientos (ISR-401) -- Cuarto nivel, paralelo A\\
+Docente: Gleiston Cicerón Guerrero Ulloa, PhD\\
+Período 2026--2027 SPA
+\end{center}
+\section{Contexto y fuentes}
+El modelo toma como punto de partida los requisitos candidatos de GA-PE-02 \cite{cev2026}. El registro ENT-01 corresponde a un estudiante identificado como PE-U2-P01. El responsable confirma que las doce respuestas fueron espontáneas. El consentimiento firmado está fechado el 4 de diciembre de 2026 y autoriza el audio. El registro anterior consigna una duración de 10 minutos y 10,517 segundos. El cuestionario aportado contiene diez respuestas de estudiantes que aceptaron participar. La muestra es exploratoria, no representativa de toda la población estudiantil.
+
+El responsable continúa la actividad tras el retiro comunicado de los otros dos integrantes del grupo CEV. La aceptación de la modalidad individual y su vinculación con TA-PFC-E2 corresponde al docente. No se han realizado nuevas entrevistas para este taller.
+\section{Actores y límite del sistema}
+\textbf{Estudiante:} consulta sus notas, rendimiento, alertas y recursos; solicita tutorías y consulta sus horarios y antecedentes. Estos objetivos proceden de ENT-01, preguntas 2--12.
+
+\textbf{Docente/tutor:} propone y confirma horarios y consulta las notas de su asignatura cuando está autorizado. Se trata de un rol candidato inferido de ENT-01, preguntas 5, 6 y 9; sus permisos y responsabilidades necesitan validación directa.
+
+El límite comprende seguimiento académico y coordinación de tutorías. No incluye impartir clases, modificar las notas oficiales ni decidir sanciones académicas. No se presupone una integración con el SGA existente. La definición de indicadores, el origen de datos y la política institucional de acceso están pendientes de acuerdo.
+\clearpage
+\section{Diagrama general de casos de uso}
+El modelo agrupa las funciones de primer nivel del catálogo anterior. Se emplea UML 2.5.1 \cite{omg2017} y se conserva la trazabilidad con los requisitos candidatos. El archivo editable se encuentra en \texttt{modelos/casos\_de\_uso.drawio}.
+\begin{center}
+\includegraphics[width=\linewidth,height=.59\textheight,keepaspectratio]{figuras/casos_de_uso.png}
+
+\small Figura 1. Modelo UML propuesto para revisión.
+\end{center}
+\dato{Inclusión (\texttt{<<include>>})}{CU-03 Consultar notas autorizadas incluye CU-09 Verificar permisos. La comprobación se ejecuta en cada consulta docente antes de divulgar datos (RC-17 y RC-21). La flecha se dirige al caso incluido.}
+\dato{Extensión (\texttt{<<extend>>})}{CU-06 Solicitar cambio de horario extiende CU-04 Consultar estado y horario cuando el estudiante, tras consultar una tutoría modificable, solicita otro horario. La consulta puede terminar sin ejecutar el cambio. La flecha se dirige al caso base (RC-02, RC-05 y RC-06). Esta condición es una propuesta por validar.}
+\clearpage
+\section{Especificaciones de casos de uso}
+Las especificaciones amplían los escenarios preliminares del informe anterior \cite{cev2026}. La estructura diferencia condiciones, curso normal, alternativas y excepciones, en el marco general de ingeniería de requisitos \cite{iso29148}. Los detalles operativos que no aparecen expresamente en las respuestas son decisiones de diseño propuestas, no reglas institucionales confirmadas.
+\subsection{CU-01: Solicitar tutoría}
+\dato{Actor principal}{Estudiante.}
+\dato{Objetivo}{Registrar una solicitud de apoyo académico para una asignatura.}
+\dato{Trazabilidad}{RC-01, RC-11; ENT-01, P4 y P10; ENC-01, P7.}
+\dato{Precondiciones}{El estudiante tiene acceso autorizado y dispone de una asignatura identificada.}
+\dato{Disparador}{El estudiante necesita ayuda en una asignatura.}
+\textbf{Flujo principal}
+\begin{enumerate}
+\item El estudiante solicita iniciar una tutoría.
+\item El sistema presenta las asignaturas que el estudiante puede seleccionar.
+\item El estudiante indica la asignatura y el tema en el que necesita apoyo.
+\item El estudiante comunica su solicitud al sistema.
+\item El sistema comprueba que la asignatura y la información requerida sean válidas.
+\item El sistema registra la solicitud con estado pendiente.
+\item El sistema comunica el registro y su estado al estudiante.
+\end{enumerate}
+\dato{Alternativa A1 (paso 5)}{Si falta información requerida, el sistema indica qué dato debe completarse; el estudiante vuelve al paso 3.}
+\dato{Excepción E1 (paso 6)}{Si falla el almacenamiento, el sistema informa que no se pudo registrar la solicitud y no comunica una confirmación falsa.}
+\dato{Postcondición de éxito}{Existe una solicitud asociada al estudiante y a la asignatura, con estado pendiente.}
+\dato{Postcondición de fallo}{No existe una solicitud nueva confirmada como registrada.}
+\dato{Reglas pendientes}{Datos obligatorios definitivos y tratamiento de solicitudes grupales.}
+\clearpage
+\subsection{CU-02: Confirmar horario}
+\dato{Actor principal}{Docente/tutor autorizado (propuesto).}
+\dato{Objetivo}{Registrar el horario acordado para una solicitud de tutoría.}
+\dato{Trazabilidad}{RC-03, RC-04, RC-06, RC-07 y RC-29; ENT-01, P5 y P6.}
+\dato{Precondiciones}{Existe una solicitud pendiente con propuesta de horario; el docente posee autorización para atenderla.}
+\dato{Disparador}{Se alcanza un acuerdo de horario con el estudiante.}
+\textbf{Flujo principal}
+\begin{enumerate}
+\item El docente solicita consultar las tutorías pendientes que puede atender.
+\item El sistema presenta las solicitudes y las propuestas de horario registradas.
+\item El docente identifica la solicitud y el día y hora acordados.
+\item El sistema comprueba el estado vigente de la solicitud y las coincidencias con los horarios disponibles registrados.
+\item El docente confirma el horario acordado.
+\item El sistema registra el día, hora y estado confirmado de la tutoría.
+\item El sistema comunica el resultado y deja disponible el horario vigente para su consulta.
+\end{enumerate}
+\dato{Alternativa A1 (paso 4)}{Si se detecta una coincidencia de horario, el sistema advierte al docente. Este puede revisar otra propuesta mediante CU-05; la solicitud permanece pendiente si no se acuerda un horario.}
+\dato{Excepción E1 (paso 6)}{Si la solicitud fue modificada por otro usuario durante la operación, el sistema no sobrescribe el cambio y solicita consultar los datos vigentes. Se retorna al paso 2.}
+\dato{Postcondición de éxito}{La tutoría tiene día, hora y estado confirmado accesibles para el estudiante autorizado.}
+\dato{Postcondición de fallo}{No se registra una nueva confirmación errónea; se conserva el estado previo válido.}
+\dato{Reglas pendientes}{Responsable definitivo de confirmar, origen de los horarios y tratamiento de conflictos.}
+\clearpage
+\subsection{CU-03: Consultar notas autorizadas}
+\dato{Actor principal}{Docente autorizado (propuesto).}
+\dato{Objetivo}{Consultar información académica de la asignatura que el docente está autorizado a revisar para orientar al estudiante.}
+\dato{Trazabilidad}{RC-17, RC-20 y RC-21; ENT-01, P9.}
+\dato{Precondiciones}{El docente tiene una sesión iniciada y existe una asignatura asociada a la consulta.}
+\dato{Disparador}{El docente necesita revisar el rendimiento de sus estudiantes.}
+\textbf{Flujo principal}
+\begin{enumerate}
+\item El docente solicita consultar calificaciones.
+\item El sistema presenta las asignaturas correspondientes al ámbito del docente.
+\item El docente identifica la asignatura y solicita los datos académicos pertinentes.
+\item El sistema ejecuta CU-09 Verificar permisos para la asignatura y los datos solicitados.
+\item El sistema recupera las calificaciones autorizadas y sus fechas de actualización.
+\item El sistema presenta únicamente la información permitida.
+\item El docente revisa las calificaciones sin modificarlas.
+\end{enumerate}
+\dato{Alternativa A1 (paso 5)}{Si no hay calificaciones disponibles, el sistema informa la ausencia de datos y permite regresar a la selección de asignatura del paso 3.}
+\dato{Excepción E1 (paso 4)}{Si la comprobación de permisos falla o el alcance solicitado no está autorizado, el sistema deniega la consulta sin mostrar datos protegidos.}
+\dato{Postcondición de éxito}{El docente consulta las notas permitidas; ningún registro de calificación se modifica.}
+\dato{Postcondición de fallo}{No se divulgan calificaciones no autorizadas ni se altera la información.}
+\dato{Reglas pendientes}{Origen de las notas, política de acceso, alcance por asignatura y actualización de datos.}
+\clearpage
+\section{Historias de usuario equivalentes}
+\dato{HU-01 -- CU-01}{Como estudiante, quiero solicitar una tutoría indicando la asignatura para recibir apoyo cuando tengo dificultades académicas.}
+\textbf{Criterio de aceptación:} Dado un estudiante autorizado y una asignatura válida, cuando envía una solicitud con los datos necesarios, entonces el sistema registra la solicitud y muestra su estado pendiente. Si falta un dato requerido, no registra la solicitud hasta que se corrija.
+\dato{HU-02 -- CU-02}{Como docente/tutor, quiero confirmar el horario acordado de una tutoría para que el estudiante conozca cuándo debe asistir.}
+\textbf{Criterio de aceptación propuesto:} Dada una solicitud pendiente, una propuesta de horario acordada y autorización vigente, cuando el docente confirma la propuesta válida, entonces el sistema registra el día, hora y estado confirmado. Si el horario no es viable, conserva la solicitud sin una nueva confirmación.
+\section{Comprobación y limitaciones}
+El archivo editable propuesto conserva once casos de primer nivel y agrega el caso incluido CU-09. El modelo representa doce óvalos en total, dos actores y las relaciones de inclusión y extensión descritas. Las tres especificaciones contienen siete pasos principales, una alternativa, una excepción y postcondiciones. Se incluyen dos historias equivalentes. Esta revisión no equivale a una validación con docentes o responsables institucionales. Tampoco acredita una prueba de ejecución del sistema, que aún es una propuesta.
+
+La captura disponible acredita la apertura de una versión del modelo en la herramienta CASE; la exportación y la captura de la versión revisada deben comprobarse en Draw.io por el responsable. Los archivos originales de la entrevista y los consentimientos firmados deben mantenerse en almacenamiento institucional privado. El uso de la evidencia anterior para este taller se limita al propósito académico autorizado.
+\section{Declaración de asistencia con IA}
+En esta versión de revisión se utilizó ChatGPT (GPT-6.2) para ampliar los escenarios preliminares, proponer relaciones UML, estructurar el archivo LaTeX y apoyar la verificación técnica. La elaboración del borrador incluye asistencia generativa sustantiva, no únicamente corrección ortográfica. Corresponde al responsable contrastar cada decisión con sus fuentes y realizar su propia revisión y explicación. La guía exige autoría propia y limita el uso de IA; la admisibilidad de esta asistencia debe ser confirmada por el docente antes de presentar el trabajo.
+\clearpage
+\section{Evidencia del modelado}
+\begin{center}
+\includegraphics[width=\linewidth,height=.61\textheight,keepaspectratio]{evidencias/evidencia_drawio.png}
+
+\small Figura 2. Registro de apertura del modelo en Draw.io. Evidencia complementaria de una versión del modelo, no sustituye la Figura 1.
+\end{center}
+\printbibliography[title={Referencias}]
+\end{document}

@@ -83,3 +83,25 @@ Los audios originales, consentimientos firmados y transcripciones se conservan e
 Las reglas institucionales propuestas requieren validación con los responsables académicos.
 
 La asistencia generativa y sus limitaciones se declaran en la sección 7 del informe. Su admisibilidad está sujeta a las disposiciones del docente.
+
+## Dependencias de compilación
+
+- TeX Live o MiKTeX.
+- pdfLaTeX.
+- Biber.
+- Paquetes inputenc, fontenc, geometry, graphicx,
+  xcolor, hyperref, tabularx, array y biblatex.
+- Estilo bibliográfico biblatex-ieee.
+
+## Manifiesto de evidencias
+
+Las evidencias de elicitación corresponden a la
+actividad GA-PE-02 del grupo CEV.
+
+El manifiesto contiene la identificación de las
+evidencias y sus huellas digitales SHA-256.
+
+https://github.com/Espinoza-A-1006/ISR401-CEV/blob/main/PE-U2/evidencias/MANIFIESTO.md
+
+Los archivos originales se conservan en almacenamiento
+institucional privado con acceso autorizado al docente.

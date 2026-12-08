@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=1.45cm,bottom=1.45cm]{geometry}
+\usepackage{array,tabularx,booktabs,amsmath,xcolor,titlesec}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\definecolor{verde}{HTML}{184B48}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{plain}
+\newcommand{\evaluador}{Contreras Chávez Kevin Germán}
+\newcommand{\equipoevaluador}{BCCH}
+\newcommand{\fechasesion}{30/11/2026 (fecha consignada en el ZIP)}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{center}
+{\small\textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\
+{\small Ingeniería de Requerimientos --- ISR-401}\\[3pt]
+{\Large\color{verde}\textbf{Evaluación individual de pares}}\\
+{\small GA-EXP-02 -- SUM $\mid$ GA-SUM-02 (EXP-1)}
+\end{center}
+\hrule
+\section*{S1. Identificación}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+Evaluador: & \evaluador \\
+Equipo del evaluador: & \equipoevaluador \\
+Equipo evaluado: & FNR --- Rivera Rodriguez Joseph Jeremy (identificado en la portada) \\
+Tema exacto: & Técnicas de elicitación y herramientas automatizadas de apoyo a la Ingeniería de Requerimientos \\
+Actividad: & GA-SUM-02 (EXP-1) \\
+Fecha de la sesión: & \fechasesion \\
+\end{tabularx}
+\section*{S2. Registro de indicadores}
+{\small Evaluación basada en el material de exposición disponible; los indicadores orales no observables no se acreditan.\par}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Peso} & \textbf{Nivel} & \textbf{Evidencia y justificación} \\
+\midrule
+\textbf{D1. Cumplimiento} & 10 & 3 & La agenda de la lámina 2 organiza técnicas, herramientas, recomendación y demostración. Las láminas 11--13 incluyen fragmentos de .sdoc y resultados de exportación. El material permite verificar una demostración documentada, no su ejecución en la sesión ni todos los requisitos de la guía temática. \\ \addlinespace[2pt]
+\textbf{D2. Fundamentación} & 20 & 4 & La lámina 7 emplea los conceptos de triangulación, conocimiento tácito y sesgo al contrastar entrevista, observación y cuestionario. La lámina 3 relaciona la elección de técnicas con la fuente y el conocimiento buscado según IREB [3]. \\ \addlinespace[2pt]
+\textbf{D3. Desarrollo técnico} & 15 & 3 & La lámina 8 presenta siete criterios, entre ellos formato, versionado y costo, con referencias [6], [4] y [7]. No separa Jira y Enterprise Architect en columnas independientes, por lo que parte de sus diferencias queda sin distinguir. \\ \addlinespace[2pt]
+\textbf{D4. Análisis y recomendación} & 20 & 4 & La lámina 10 vincula StrictDoc con una única usuaria del local de manualidades y el uso previo de Git/GitHub. Considera menor madurez y dificultad de terminal, con mitigaciones como fijar versión y exportar HTML para PI-01. \\ \addlinespace[2pt]
+\textbf{D5. Comunicación} & 25 & 1 & La secuencia de títulos facilita seguir el tema; en las láminas 11 y 12 parte del código y los comandos queda cortada o demasiado pequeña. La duración, fluidez y respuesta a preguntas técnicas no se pueden comprobar desde el PDF. \\ \addlinespace[2pt]
+\textbf{D6. Fuentes y créditos} & 10 & 3 & Las láminas 16 y 17 identifican ocho referencias, incluida documentación oficial de StrictDoc. No todas las entradas académicas incorporan un enlace o DOI visible y las figuras de la lámina 13 comparten un enlace general al repositorio sin crédito individual completo. \\ \addlinespace[2pt]
+\bottomrule
+\end{tabularx}
+\section*{S3. Nota sugerida calculada}
+\[
+\text{Nota} = \frac{10(3)+20(4)+15(3)+20(4)+25(1)+10(3)}{4}\cdot\frac{10}{100}
+=\frac{290}{40}=\boxed{7{,}25/10}
+\]
+\textit{Nota sugerida según la evidencia disponible.}
+\section*{S4. Retroalimentación constructiva}
+\textbf{Punto fuerte.} La lámina 12 concreta la verificación CP-01: datos válidos del pedido deben producir el estado inicial Solicitado. El vínculo con RF-01 muestra cómo comprobar una necesidad de PI-01.
+
+\textbf{Aspecto a mejorar.} Rehacer las láminas 11 y 12 con bloques de código completos, sin recortes, y mostrar los cuatro comandos en una lámina independiente con tamaño suficiente para su lectura.
+
+\end{document}

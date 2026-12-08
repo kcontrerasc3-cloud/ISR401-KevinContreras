@@ -3,59 +3,126 @@
 \usepackage[T1]{fontenc}
 \usepackage[spanish]{babel}
 \usepackage{lmodern}
-\usepackage[a4paper,left=1.8cm,right=1.8cm,top=1.45cm,bottom=1.45cm]{geometry}
+\usepackage[margin=1.7cm]{geometry}
 \usepackage{array,tabularx,booktabs,amsmath,xcolor,titlesec}
-\titlespacing*{\section}{0pt}{7pt}{3pt}
+
 \definecolor{verde}{HTML}{184B48}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{3pt}
-\renewcommand{\arraystretch}{1.12}
-\pagestyle{plain}
-\newcommand{\evaluador}{Contreras Chávez Kevin Germán}
-\newcommand{\equipoevaluador}{BCCH}
-\newcommand{\fechasesion}{30/11/2026 (fecha consignada en el ZIP)}
+\renewcommand{\arraystretch}{1.15}
+\titlespacing*{\section}{0pt}{7pt}{4pt}
+
 \begin{document}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
+
 \begin{center}
-{\small\textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\
-{\small Ingeniería de Requerimientos --- ISR-401}\\[3pt]
+\textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}\\
+Ingeniería de Requerimientos -- ISR-401\\[4pt]
 {\Large\color{verde}\textbf{Evaluación individual de pares}}\\
-{\small GA-EXP-02 -- SUM $\mid$ GA-SUM-02 (EXP-1)}
+GA-EXP-02 -- SUM $\mid$ GA-SUM-02 (EXP-1)
 \end{center}
+
 \hrule
+
 \section*{S1. Identificación}
+
 \begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
-Evaluador: & \evaluador \\
-Equipo del evaluador: & \equipoevaluador \\
-Equipo evaluado: & AALM --- Proyecto Fabro Arriendos \\
-Tema exacto: & TraceCloud: Gestión y trazabilidad de requisitos de software (Tema 7) \\
+Evaluador: & Contreras Chávez Kevin Germán \\
+Equipo del evaluador: & BCCH \\
+Equipo evaluado: & AALM \\
+Tema: & TraceCloud: Gestión y trazabilidad de requisitos de software. \\
+Proyecto: & Fabro Arriendos \\
 Actividad: & GA-SUM-02 (EXP-1) \\
-Fecha de la sesión: & \fechasesion \\
+Fecha: & 30/11/2026 \\
 \end{tabularx}
+
 \section*{S2. Registro de indicadores}
-{\small Evaluación basada en el material de exposición disponible; los indicadores orales no observables no se acreditan.\par}
-\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}cc>{\raggedright\arraybackslash}X@{}}
+
+Se consideran las observaciones presenciales confirmadas
+y el contenido técnico del material presentado.
+
+\begin{tabularx}{\textwidth}{@{}p{2.8cm}cc>{\raggedright\arraybackslash}X@{}}
 \toprule
-\textbf{Dimensión} & \textbf{Peso} & \textbf{Nivel} & \textbf{Evidencia y justificación} \\
+\textbf{Dimensión} & \textbf{Peso} & \textbf{Nivel} &
+\textbf{Evidencia y justificación} \\
 \midrule
-\textbf{D1. Cumplimiento} & 10 & 3 & Las láminas 9--13 incluyen cinco capturas del proyecto: organización, historias de usuario, requisitos funcionales, relaciones y alerta SUSPECT. Se documenta el procedimiento, pero el PDF no permite certificar la ejecución durante la exposición ni todos los requisitos de la guía temática. \\ \addlinespace[2pt]
-\textbf{D2. Fundamentación} & 20 & 4 & La lámina 2 distingue elicitación, gestión y trazabilidad, y la 4 incorpora líneas base y relaciones sospechosas. En la lámina 14 se aclara que una alerta no valida automáticamente una traza. Las referencias 15--16 incluyen IREB y SWEBOK. \\ \addlinespace[2pt]
-\textbf{D3. Desarrollo técnico} & 15 & 4 & La lámina 7 contrasta TraceCloud y Jira en propósito, trazabilidad y alcance, con referencias [7] y [8]. La comparación advierte que se limita a capacidades documentadas, sin extrapolar a versiones actuales. \\ \addlinespace[2pt]
-\textbf{D4. Análisis y recomendación} & 20 & 3 & Las láminas 8, 12 y 13 vinculan la herramienta con tres actores del arriendo, la relación de búsqueda filtrada y el impacto de modificar BR-1. Las láminas 5 y 14 reconocen límites, pero no desarrollan una decisión explícita de adopción con dos razones contextualizadas. \\ \addlinespace[2pt]
-\textbf{D5. Comunicación} & 25 & 1 & Los títulos y el contraste de colores de las láminas 5 y 13 ayudan a separar decisiones y pasos; el detalle de las interfaces en las láminas 9--11 es reducido. No se verifican duración, fluidez, visibilidad desde el fondo ni preguntas de la sesión. \\ \addlinespace[2pt]
-\textbf{D6. Fuentes y créditos} & 10 & 3 & Las láminas 15--16 incluyen ocho referencias con autor, año e identificadores o enlaces en varias entradas. Las capturas 01--05 se identifican como evidencia del equipo, pero no todas presentan fecha y crédito completo individual. \\ \addlinespace[2pt]
+
+D1. Cumplimiento & 10 & 3 &
+El equipo realizó una demostración práctica mediante
+el registro de requisitos en TraceCloud.
+El contenido de apoyo contempla la creación del proyecto,
+su configuración, el registro de elementos y
+la revisión de relaciones.
+\\ \addlinespace
+
+D2. Fundamentación & 20 & 4 &
+El contenido conceptual comprende los requisitos
+funcionales, casos de prueba, trazabilidad y líneas
+base. También presenta las alertas SUSPECT como
+un mecanismo de revisión de relaciones afectadas
+por cambios.
+\\ \addlinespace
+
+D3. Desarrollo técnico & 15 & 4 &
+La comparación entre TraceCloud y Jira considera
+su propósito, trazabilidad y alcance.
+TraceCloud se orienta al control de requisitos,
+mientras que Jira se relaciona con la gestión
+del trabajo y los proyectos.
+\\ \addlinespace
+
+D4. Análisis y recomendación & 20 & 3 &
+La aplicación propuesta considera el control de
+cambios y las dependencias entre requisitos
+del sistema Fabro Arriendos.
+El material reconoce que la herramienta resulta
+menos prioritaria para proyectos pequeños,
+aunque falta una recomendación más específica
+para el caso estudiado.
+\\ \addlinespace
+
+D5. Comunicación & 25 & 1 &
+Los integrantes explicaron con claridad el
+funcionamiento de TraceCloud y acompañaron
+la exposición con una demostración práctica.
+No se dispone de una medición del tiempo
+ni de información sobre las respuestas a
+preguntas técnicas.
+\\ \addlinespace
+
+D6. Fuentes y créditos & 10 & 3 &
+El material presentado incluye referencias de
+IREB, SWEBOK y documentación de TraceCloud.
+Las capturas se identifican como evidencias
+del equipo, aunque no todas contienen créditos
+individuales completos.
+\\
+
 \bottomrule
 \end{tabularx}
-\section*{S3. Nota sugerida calculada}
-\[
-\text{Nota} = \frac{10(3)+20(4)+15(4)+20(3)+25(1)+10(3)}{4}\cdot\frac{10}{100}
-=\frac{285}{40}=\boxed{7{,}125/10}
-\]
-\textit{Nota sugerida según la evidencia disponible.}
-\section*{S4. Retroalimentación constructiva}
-\textbf{Punto fuerte.} La lámina 13 muestra una consecuencia específica de editar BR-1: se marca una relación para revisión. La distinción entre alerta y validación evita confundir la capacidad de la herramienta con una decisión humana.
 
-\textbf{Aspecto a mejorar.} Añadir a la lámina 14 una recomendación expresa para Fabro Arriendos con dos razones del caso (por ejemplo, dependencias de búsqueda y verificación de cambios) y un criterio para decidir cuándo no adoptar TraceCloud.
+\section*{S3. Nota sugerida calculada}
+
+\[
+\text{Nota} =
+\frac{10(3)+20(4)+15(4)+20(3)+25(1)+10(3)}{40}
+\]
+
+\[
+\boxed{\text{Nota}=7{,}125/10}
+\]
+
+\section*{S4. Retroalimentación constructiva}
+
+\textbf{Punto fuerte:}
+La explicación del funcionamiento de TraceCloud
+fue acompañada por una demostración práctica de
+registro de requisitos, facilitando la comprensión
+del uso de la herramienta.
+
+\textbf{Aspecto a mejorar:}
+Complementar la demostración con un ejemplo completo
+de modificación de un requisito, revisión de la alerta
+SUSPECT y comprobación del caso de prueba relacionado,
+explicando la decisión tomada ante el cambio.
 
 \end{document}

@@ -1,29 +1,16 @@
-ISR401-KevinContreras
-Datos informativos
-- Universidad Técnica Estatal de Quevedo.
-- Carrera: Ingeniería en Software.
-- Asignatura: Ingeniería de Requerimientos.
-- Estudiante: Contreras Chávez Kevin Germán.
-- Cuarto nivel - Paralelo A.
-- Periodo: 2026-2027 SPA.
-Actividades académicas
-Actividad	Ubicación
-Evaluación práctica 01	[EV-PRAC-01](EV-PRAC-01/)
-Trabajo autónomo individual 01	[TA-IND-01](TA-IND-01/)
-Taller de casos de uso del PFC	[FORM-TL-03](PFC/FORM-TL-03/)
-
-
-FORM-TL-03 - Grupo de origen CEV
-Proyecto: Sistema para la identificación temprana de dificultades académicas mediante el análisis de indicadores de rendimiento estudiantil.
-
-Debido al retiro de los otros dos integrantes del grupo CEV, el estudiante continúa con esta actividad, sujeto a la autorización del docente.
-
-El directorio FORM-TL-03 contiene el informe, código fuente, diagramas UML, evidencias del modelado y las instrucciones de compilación.
-Protección de información
-No se publican consentimientos firmados, grabaciones originales ni datos personales de los participantes.
-Compilación de EV-PRAC-01
-Desde la raíz del repositorio, ejecutar:
+EV-PRAC-01 — Ingeniería de Requerimientos (ISR-401)
+Estudiante: Contreras Chávez Kevin Germán | Cuarto nivel, paralelo A | SPA 2026–2027.
+Fecha de evaluación: 18 de noviembre de 2026. Corrección técnica: 8 de diciembre de 2026.
+Compilación
+Desde la raíz del repositorio:
 cd EV-PRAC-01
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
 pdflatex -interaction=nonstopmode -halt-on-error main.tex
-Compilador: pdfLaTeX. Archivo principal: EV-PRAC-01/main.tex. Dependencias: distribución TeX Live completa o equivalente; logoband.png y los tres archivos de evidencias/. Referencias integradas en el fuente; no requiere BibTeX. Véase [README de la evaluación](EV-PRAC-01/README.md) para las dependencias detalladas y la limitación bibliográfica.
+Compilador: pdfLaTeX. Archivo principal: main.tex. Dependencias LaTeX: inputenc, fontenc, helvet, geometry, graphicx, array, tabularx, longtable, pdflscape, colortbl, xcolor, enumitem, fancyhdr, lastpage, tcolorbox (most), amsmath, natbib, url, needspace, caption, hyperref. Usar una distribución TeX Live completa o equivalente. Las referencias se incluyen en el propio archivo (no requiere BibTeX). La copia recibida carece del archivo bibliográfico original; se identifican las referencias con los datos disponibles de la guía, pendientes de contrastar con el original del docente.
+Archivos
+- main.tex: fuente con la transcripción existente, sin añadir respuestas.
+- main.pdf: PDF compilado.
+- logoband.png: logo institucional.
+- evidencias/hoja-01.jpg, evidencias/hoja-02.jpg: hojas originales.
+- evidencias/evidencia-ev-cue-01.png: captura del cuestionario.
+La corrección de rutas, URL y referencias de la guía no completa T2, T3 ni T4 ni cambia la fecha de entrega original.

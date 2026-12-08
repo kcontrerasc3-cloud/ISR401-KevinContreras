@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.8cm,right=1.8cm,top=1.45cm,bottom=1.45cm]{geometry}
+\usepackage{array,tabularx,booktabs,amsmath,xcolor,titlesec}
+\titlespacing*{\section}{0pt}{7pt}{3pt}
+\definecolor{verde}{HTML}{184B48}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\pagestyle{plain}
+\newcommand{\evaluador}{Contreras Chávez Kevin Germán}
+\newcommand{\equipoevaluador}{BCCH}
+\newcommand{\fechasesion}{30/11/2026 (fecha consignada en el ZIP)}
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\begin{center}
+{\small\textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\
+{\small Ingeniería de Requerimientos --- ISR-401}\\[3pt]
+{\Large\color{verde}\textbf{Evaluación individual de pares}}\\
+{\small GA-EXP-02 -- SUM $\mid$ GA-SUM-02 (EXP-1)}
+\end{center}
+\hrule
+\section*{S1. Identificación}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l X@{}}
+Evaluador: & \evaluador \\
+Equipo del evaluador: & \equipoevaluador \\
+Equipo evaluado: & CES --- Mayra Córdova, Angelo Espinoza y Joseph Saltos \\
+Tema exacto: & Gestión de requisitos: ReqView. Sistema de Tutorías y Seguimiento Académico \\
+Actividad: & GA-SUM-02 (EXP-1) \\
+Fecha de la sesión: & \fechasesion \\
+\end{tabularx}
+\section*{S2. Registro de indicadores}
+{\small Evaluación basada en el material de exposición disponible; los indicadores orales no observables no se acreditan.\par}
+\noindent\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.0cm}cc>{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Dimensión} & \textbf{Peso} & \textbf{Nivel} & \textbf{Evidencia y justificación} \\
+\midrule
+\textbf{D1. Cumplimiento} & 10 & 3 & Las láminas 10--13 documentan la creación del proyecto STA, el documento REQ, los estados de tres artefactos y un cambio de requisito. La lámina 14 aclara que CP-01 no se ejecutó contra un sistema implementado. No se confirma ejecución en directo ni la totalidad de la guía temática. \\ \addlinespace[2pt]
+\textbf{D2. Fundamentación} & 20 & 4 & En las láminas 3, 4 y 12 se distinguen elicitación, gestión y trazabilidad; además se ilustra el enlace de tipo Reference. La distinción se apoya en IREB, citado en la lámina 3 y referenciado en la 15. \\ \addlinespace[2pt]
+\textbf{D3. Desarrollo técnico} & 15 & 4 & La tabla de la lámina 8 compara ReqView y Jira en cuatro criterios: enfoque, organización, relaciones y uso propuesto. Incluye las referencias [2], [5], [6] y [8], y especifica Jira Data Center. \\ \addlinespace[2pt]
+\textbf{D4. Análisis y recomendación} & 20 & 4 & Las láminas 6 y 9 justifican la herramienta por la clasificación de requisitos de tutorías y el seguimiento de sus pruebas. La lámina 7 advierte que mantener relaciones exige responsables y revisión humana. \\ \addlinespace[2pt]
+\textbf{D5. Comunicación} & 25 & 1 & Las tarjetas de las láminas 3 y 7 separan conceptos con títulos claros; las capturas de las láminas 10 y 13 contienen texto pequeño. No se verificaron fluidez, duración, legibilidad desde el fondo ni respuestas técnicas en clase. \\ \addlinespace[2pt]
+\textbf{D6. Fuentes y créditos} & 10 & 3 & La lámina 15 reúne ocho referencias y las láminas 2--8 indican sus números. Sin embargo, [7] no incluye URL o DOI visible, y las capturas de las láminas 11 y 13 no llevan un crédito individual completo. \\ \addlinespace[2pt]
+\bottomrule
+\end{tabularx}
+\section*{S3. Nota sugerida calculada}
+\[
+\text{Nota} = \frac{10(3)+20(4)+15(4)+20(4)+25(1)+10(3)}{4}\cdot\frac{10}{100}
+=\frac{305}{40}=\boxed{7{,}625/10}
+\]
+\textit{Nota sugerida según la evidencia disponible.}
+\section*{S4. Retroalimentación constructiva}
+\textbf{Punto fuerte.} La lámina 13 documenta qué elementos se modifican al incorporar la descripción de la dificultad del estudiante: RF-01 y CP-01, mientras N-01 se conserva. Esto permite reconocer un efecto concreto del control de cambios.
+
+\textbf{Aspecto a mejorar.} Ampliar los dos historiales de la lámina 13 y marcar, con dos recuadros, el dato agregado a RF-01 y la comprobación actualizada en CP-01; añadir el crédito de ambas capturas.
+
+\end{document}

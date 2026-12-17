@@ -1,42 +1,262 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage[margin=2.5cm]{geometry}
-\usepackage{longtable}
-\title{Priorización de requisitos: agencia de encomiendas}
-\author{Kevin Germán Contreras Chávez}
-\date{Diciembre de 2026}
+\renewcommand{\refname}{Referencias}
+\usepackage[a4paper,margin=2.15cm,headheight=14pt]{geometry}
+\usepackage{longtable,booktabs,array,tabularx,xcolor,amsmath,hyperref,fancyhdr,microtype}
+\hypersetup{hidelinks}
+\definecolor{verde}{HTML}{12583B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small ISR-401 --- TA-TAR-02}
+\rhead{\small Contreras Chávez Kevin Germán}
+\cfoot{\thepage}
 \begin{document}
-\maketitle
+
+\begin{center}
+{\large\bfseries Universidad Técnica Estatal de Quevedo}\\
+Facultad de Ciencias de la Computación\\
+Ingeniería de Requerimientos (ISR-401) --- Cuarto nivel, paralelo A\\[10pt]
+{\LARGE\bfseries\color{verde} Priorización de requisitos}\\[2pt]
+{\large Agencia de encomiendas: envíos, rastreo y entregas}\\[6pt]
+\textbf{TA-TAR-02 --- SUM}\\
+Contreras Chávez Kevin Germán\\
+Docente: Prof. Gleiston C. Guerrero Ulloa, PhD\\
+16 de diciembre de 2026
+\end{center}
 \section{Introducción}
-% Escribe aqui: el problema y quienes participaron.
+El dominio 22, agencia de encomiendas, fue asignado mediante el sorteo del paralelo A. El alcance comprende el registro y seguimiento de paquetes, la confirmación de entrega y los servicios complementarios al cliente. Este informe parte de los 20 requisitos redactados para el sistema: 12 funcionales y ocho de calidad.
+
+El objetivo es establecer una propuesta priorizada para una primera versión mediante MoSCoW, Kano y votación ponderada, comparando la importancia técnica, la satisfacción esperada y las preferencias expresadas por los participantes.
+
+\subsection{Fundamentación y datos}
+Los requisitos se identifican con RF y RC para distinguir funcionalidad y calidad. Se busca que sus enunciados sean verificables siguiendo ISO/IEC/IEEE 29148 \cite{iso29148}, con los atributos de calidad orientados por ISO/IEC 25010 \cite{iso25010} y el enfoque de ingeniería de requisitos de Pohl \cite{pohl}.
+
+\begin{tabularx}{\textwidth}{@{}P{3.2cm}X@{}}
+\toprule
+\textbf{Técnica} & \textbf{Información utilizada}\\ \midrule
+MoSCoW & Categoría y estimación relativa de esfuerzo de los 20 requisitos.\\
+Kano & Cinco participantes: cuatro clientes y un dueño. Se evaluaron ocho características mediante preguntas funcionales y disfuncionales.\\
+Votación ponderada & Tres clientes que distribuyeron 100 puntos cada uno entre los 20 requisitos. Los registros corregidos son independientes de los intentos anteriores.\\
+\bottomrule
+\end{tabularx}
+
+Los participantes se registraron mediante códigos anónimos. Las respuestas y sus cálculos están en la carpeta \texttt{datos/}; el registro de participación está en \texttt{evidencias/MANIFIESTO.md}. No se publican nombres ni datos personales.
+
+\newpage
 \section{Requisitos y MoSCoW}
-\begin{longtable}{|l|p{6.5cm}|l|l|p{3.5cm}|}
-\hline ID & Requisito & MoSCoW & Esf. & Justificación\\ \hline \endhead
-RF01 & El sistema deberá registrar cada encomienda con remitente, destinatario, destino y un código de guía único. & & & \\ \hline
-RF02 & El sistema deberá permitir rastrear el estado de una encomienda en línea mediante su código de guía. & & & \\ \hline
-RF03 & El sistema deberá enviar un aviso al celular del destinatario cuando la encomienda llegue a la agencia de destino. & & & \\ \hline
-RF04 & El sistema deberá calcular el costo del envío según peso, dimensiones y destino. & & & \\ \hline
-RF05 & El sistema deberá permitir solicitar la recogida de un paquete a domicilio. & & & \\ \hline
-RF06 & El sistema deberá permitir pagar el envío mediante transferencia o billetera digital. & & & \\ \hline
-RF07 & El sistema deberá confirmar la entrega mediante firma o código del destinatario. & & & \\ \hline
-RF08 & El sistema deberá permitir registrar en línea un reclamo por pérdida o daño. & & & \\ \hline
-RF09 & El sistema deberá permitir consultar el historial de envíos del cliente. & & & \\ \hline
-RF10 & El sistema deberá permitir al empleado actualizar el estado de cada encomienda. & & & \\ \hline
-RF11 & El sistema deberá emitir un comprobante del envío con su código de guía. & & & \\ \hline
-RF12 & El sistema deberá generar un reporte diario de envíos, entregas e ingresos. & & & \\ \hline
-RC01 & El sistema deberá responder la consulta de rastreo en un máximo de 3 segundos en el 95 \% de los casos. & & & \\ \hline
-RC02 & El sistema deberá estar disponible al menos el 99 \% del horario de atención de cada mes. & & & \\ \hline
-RC03 & El sistema deberá permitir que al menos 4 de 5 usuarios nuevos rastreen un envío sin ayuda en menos de 1 minuto. & & & \\ \hline
-RC04 & El sistema deberá cifrar con TLS 1.2 o superior el 100 \% de las comunicaciones. & & & \\ \hline
-RC05 & El sistema deberá bloquear una cuenta durante 15 minutos tras 5 intentos fallidos de acceso. & & & \\ \hline
-RC06 & El sistema deberá atender a 100 usuarios simultáneos con respuestas de máximo 5 segundos. & & & \\ \hline
-RC07 & El sistema deberá respaldar los datos cada 24 horas y restaurarlos en un máximo de 4 horas. & & & \\ \hline
-RC08 & El sistema deberá funcionar en las dos últimas versiones de Chrome y Firefox y en pantallas desde 360 px de ancho. & & & \\ \hline
+MoSCoW distingue requisitos indispensables (Must), importantes con alternativa (Should), deseables (Could) y excluidos del alcance considerado (Won't) \cite{dsdm}. El esfuerzo se estima en una escala relativa de 1, 2, 3 y 5 puntos, no en horas. Las categorías y justificaciones corresponden a la propuesta de requisitos suministrada.
+\subsection{Requisitos funcionales}
+\small
+\begin{longtable}{@{}P{0.88cm}P{6.65cm}P{1.9cm}cP{4.1cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{MoSCoW} & \textbf{Esf.} & \textbf{Justificación}\\
+\midrule\endhead
+RF01 & El sistema deberá registrar cada encomienda con remitente, destinatario, destino y un código de guía único. & Must & 3 & Base de todos los demás procesos \\ 
+RF02 & El sistema deberá permitir rastrear el estado de una encomienda en línea mediante su código de guía. & Must & 3 & Servicio central para el cliente \\ 
+RF03 & El sistema deberá enviar un aviso al celular del destinatario cuando la encomienda llegue a la agencia de destino. & Should & 2 & Útil, pero hay consulta en línea \\ 
+RF04 & El sistema deberá calcular el costo del envío según peso, dimensiones y destino. & Should & 2 & Se puede cotizar en la agencia \\ 
+RF05 & El sistema deberá permitir solicitar la recogida de un paquete a domicilio. & Could & 5 & Requiere logística adicional \\ 
+RF06 & El sistema deberá permitir pagar el envío mediante transferencia o billetera digital. & Could & 5 & El pago presencial sigue disponible \\ 
+RF07 & El sistema deberá confirmar la entrega mediante firma o código del destinatario. & Must & 2 & Evidencia que el paquete se entregó \\ 
+RF08 & El sistema deberá permitir registrar en línea un reclamo por pérdida o daño. & Should & 3 & Existe el reclamo presencial \\ 
+RF09 & El sistema deberá permitir consultar el historial de envíos del cliente. & Could & 2 & No bloquea ningún envío \\ 
+RF10 & El sistema deberá permitir al empleado actualizar el estado de cada encomienda. & Must & 2 & Sin estados no funciona el rastreo \\ 
+RF11 & El sistema deberá emitir un comprobante del envío con su código de guía. & Must & 1 & Respaldo del envío para el cliente \\ 
+RF12 & El sistema deberá generar un reporte diario de envíos, entregas e ingresos. & Should & 3 & Control diario, con alternativa manual \\ 
+\bottomrule
 \end{longtable}
-\section{Kano}
+\normalsize
+
+\newpage
+\subsection{Requisitos de calidad}
+\small
+\begin{longtable}{@{}P{0.88cm}P{6.65cm}P{1.9cm}cP{4.1cm}@{}}
+\toprule
+\textbf{ID} & \textbf{Requisito} & \textbf{MoSCoW} & \textbf{Esf.} & \textbf{Justificación}\\
+\midrule\endhead
+RC01 & El sistema deberá responder la consulta de rastreo en un máximo de 3 segundos en el 95 \% de los casos. & Should & 2 & Mejora la consulta de rastreo \\ 
+RC02 & El sistema deberá estar disponible al menos el 99 \% del horario de atención de cada mes. & Should & 3 & Importante durante la atención \\ 
+RC03 & El sistema deberá permitir que al menos 4 de 5 usuarios nuevos rastreen un envío sin ayuda en menos de 1 minuto. & Could & 2 & Mejora la facilidad de uso \\ 
+RC04 & El sistema deberá cifrar con TLS 1.2 o superior el 100 \% de las comunicaciones. & Must & 2 & Protege los datos personales \\ 
+RC05 & El sistema deberá bloquear una cuenta durante 15 minutos tras 5 intentos fallidos de acceso. & Should & 1 & Reduce accesos no autorizados \\ 
+RC06 & El sistema deberá atender a 100 usuarios simultáneos con respuestas de máximo 5 segundos. & Could & 3 & La demanda inicial es baja \\ 
+RC07 & El sistema deberá respaldar los datos cada 24 horas y restaurarlos en un máximo de 4 horas. & Must & 3 & Evita perder envíos registrados \\ 
+RC08 & El sistema deberá funcionar en las dos últimas versiones de Chrome y Firefox y en pantallas desde 360 px de ancho. & Could & 2 & Amplía los equipos compatibles \\ 
+\bottomrule
+\end{longtable}
+\normalsize
+
+\subsection{Verificación del esfuerzo}
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Categoría & Cantidad & Esfuerzo & Proporción\\ \midrule
+Must & 7 & 16 & 31,37\,\%\\
+Should & 7 & 16 & 31,37\,\%\\
+Could & 6 & 19 & 37,25\,\%\\
+Won't & 0 & 0 & 0,00\,\%\\ \midrule
+Total & 20 & 51 & 100,00\,\%\\
+\bottomrule
+\end{tabular}
+\end{center}
+\[
+\frac{16}{51}\times 100 = 31{,}37\,\% < 60\,\%.
+\]
+El conjunto Must cumple el límite de esfuerzo solicitado. La suma puede presentar una diferencia de 0,01 puntos porcentuales por redondeo.
+
+\newpage
+\section{Cuestionario Kano}
+Se aplicaron dos preguntas por característica: cómo se sentiría la persona si el sistema la ofrece (funcional) y si no la ofrece (disfuncional). Las alternativas fueron: me gusta, es lo que espero, me da igual, puedo tolerarlo y no me gusta. Cada par se clasifica mediante la matriz Kano \cite{kano}.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+ID & Requisito & Característica evaluada\\ \midrule
+C1 & RF02 & Rastrear encomiendas en línea mediante código de guía.\\
+C2 & RF03 & Recibir un aviso cuando la encomienda llega.\\
+C3 & RF04 & Calcular el costo del envío antes de ir a la agencia.\\
+C4 & RF05 & Solicitar recogida a domicilio.\\
+C5 & RF06 & Pagar mediante transferencia o billetera digital.\\
+C6 & RF07 & Confirmar la entrega con firma o código del destinatario.\\
+C7 & RF08 & Registrar reclamos por pérdida o daño.\\
+C8 & RF09 & Consultar el historial de envíos.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\subsection{Tabulación de las cinco respuestas}
+\begin{center}
+\begin{tabular}{llrrrrrrl}
+\toprule
+ID & Req. & A & O & M & I & R & Q & Clase\\ \midrule
+C1 & RF02 & 1 & 4 & 0 & 0 & 0 & 0 & O\\
+C2 & RF03 & 0 & 4 & 1 & 0 & 0 & 0 & O\\
+C3 & RF04 & 2 & 2 & 1 & 0 & 0 & 0 & A/O\\
+C4 & RF05 & 0 & 4 & 0 & 1 & 0 & 0 & O\\
+C5 & RF06 & 2 & 2 & 0 & 1 & 0 & 0 & A/O\\
+C6 & RF07 & 0 & 3 & 1 & 1 & 0 & 0 & O\\
+C7 & RF08 & 0 & 4 & 0 & 0 & 0 & 1 & O\\
+C8 & RF09 & 2 & 2 & 0 & 1 & 0 & 0 & A/O\\
+
+\bottomrule
+\end{tabular}
+\end{center}
+A: atractivo; O: unidimensional; M: obligatorio; I: indiferente; R: inverso; Q: cuestionable.
+
+Cinco características obtienen una clasificación O por mayoría: C1, C2, C4, C6 y C7. En ellas, la satisfacción tiende a relacionarse con la presencia o ausencia de la característica. C3, C5 y C8 presentan empate A/O; no se impone una clase sin evidencia adicional. C7 recoge una respuesta Q (combinación cuestionable), que se conserva en el recuento; las cuatro respuestas restantes son O. La muestra es reducida y no permite generalizar a todos los usuarios.
+
+\newpage
 \section{Votación ponderada}
-\section{Comparación y correlación de Spearman}
-\section{Lista final y requisitos excluidos}
+Tras validar la distribución, cada una de las tres respuestas corregidas contiene exactamente 100 puntos. Los intentos previos de 134, 185 y 180 puntos se excluyeron de los cálculos y se guardan por trazabilidad. El puntaje de cada requisito es la suma de V1, V2 y V3. Los empates comparten el rango medio.
+
+\begin{center}
+\small
+\begin{tabular}{lrrrrlrr}
+\toprule
+Req. & V1 & V2 & V3 & Total & MoSCoW & R. M. & R. V.\\ \midrule
+RC07 & 4 & 9 & 7 & 20 & Must & 4 & 1\\
+RC06 & 4 & 6 & 8 & 18 & Could & 17,5 & 3\\
+RF02 & 5 & 7 & 6 & 18 & Must & 4 & 3\\
+RF09 & 8 & 5 & 5 & 18 & Could & 17,5 & 3\\
+RC02 & 5 & 6 & 6 & 17 & Should & 11 & 5\\
+RF01 & 5 & 6 & 5 & 16 & Must & 4 & 6,5\\
+RF11 & 5 & 5 & 6 & 16 & Must & 4 & 6,5\\
+RC01 & 5 & 6 & 4 & 15 & Should & 11 & 9,5\\
+RC08 & 3 & 7 & 5 & 15 & Could & 17,5 & 9,5\\
+RF03 & 5 & 3 & 7 & 15 & Should & 11 & 9,5\\
+RF12 & 6 & 6 & 3 & 15 & Should & 11 & 9,5\\
+RF04 & 5 & 5 & 4 & 14 & Should & 11 & 13\\
+RF08 & 5 & 6 & 3 & 14 & Should & 11 & 13\\
+RF10 & 7 & 3 & 4 & 14 & Must & 4 & 13\\
+RC04 & 4 & 3 & 6 & 13 & Must & 4 & 16\\
+RC05 & 4 & 5 & 4 & 13 & Should & 11 & 16\\
+RF05 & 7 & 2 & 4 & 13 & Could & 17,5 & 16\\
+RC03 & 3 & 4 & 5 & 12 & Could & 17,5 & 19\\
+RF06 & 5 & 3 & 4 & 12 & Could & 17,5 & 19\\
+RF07 & 5 & 3 & 4 & 12 & Must & 4 & 19\\
+
+\midrule
+Total & 100 & 100 & 100 & 300 & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\section{Correlación de Spearman}
+Con $n=20$, se ordena Must=4, Should=3, Could=2 y Won't=1; los mayores puntajes reciben los menores números de rango. Se aplica la correlación de Pearson sobre ambos vectores de rangos promedio para tratar los empates \cite{spearman}:
+\[
+\rho=\frac{\sum_i(R_{Mi}-\overline{R_M})(R_{Vi}-\overline{R_V})}
+{\sqrt{\sum_i(R_{Mi}-\overline{R_M})^2\sum_i(R_{Vi}-\overline{R_V})^2}}
+=0{,}1639.
+\]
+El valor indica una asociación positiva débil en esta muestra. No implica que una técnica sea incorrecta: MoSCoW considera indispensabilidad y esfuerzo; la votación recoge importancia relativa para los clientes. No se calcula correlación con Kano porque sus categorías no constituyen un orden numérico único y solo cubren ocho características.
+
+\newpage
+\section{Comparación de las técnicas}
+\small
+\begin{tabularx}{\textwidth}{@{}P{1cm}P{1.95cm}P{1.1cm}rX@{}}
+\toprule
+Req. & MoSCoW & Kano & Votos & Lectura de la comparación\\ \midrule
+RF02 & Must & O & 18 & Coincidencia de las tres perspectivas: rastreo central.\\
+RF03 & Should & O & 15 & Notificación útil, aunque el rastreo en línea es una alternativa.\\
+RF04 & Should & A/O & 14 & Valorada; existe la opción de cotizar presencialmente.\\
+RF05 & Could & O & 13 & El servicio a domicilio añade complejidad logística.\\
+RF06 & Could & A/O & 12 & El pago presencial sigue siendo viable.\\
+RF07 & Must & O & 12 & Votación baja frente a su necesidad de confirmar la entrega.\\
+RF08 & Should & O & 14 & El reclamo en línea aporta valor; existe un canal presencial.\\
+RF09 & Could & A/O & 18 & Discrepancia: puntuación alta y utilidad potencial del historial.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+RC07 ocupa el primer rango (20 puntos) y ya es Must; respalda la continuidad y recuperación de los registros. RC06 comparte el segundo grupo (18) a pesar de ser Could: la percepción del rendimiento merece revisión, aunque habría que validar la carga inicial. RC02 (17) respalda priorizar disponibilidad. RF07 y RC04 no deben descartarse solo por obtener menos votos, pues aportan confirmación y seguridad.
+
+\section{Propuesta para la primera versión}
+Se conservan los siete Must. Se propone incorporar RF03, RF09, RC01, RC02 y RC05: 26 puntos de esfuerzo en total (51,0\,\% del esfuerzo estimado). No se presupone un presupuesto aprobado; es una propuesta que debe contrastarse con las dependencias y capacidad de implementación.
+
+\small
+\begin{tabularx}{\textwidth}{@{}P{2.8cm}X@{}}
+\toprule
+Selección & Motivo\\ \midrule
+RF01, RF02, RF07, RF10, RF11 & Flujo básico: registrar, actualizar, rastrear, confirmar y emitir comprobante.\\
+RC04, RC07 & Seguridad de comunicaciones y recuperación de datos.\\
+RF09, RF03 & Historial con 18 puntos y aviso de llegada (O, 15 puntos).\\
+RC02, RC01, RC05 & Disponibilidad, tiempo de respuesta al rastreo y control de intentos de acceso.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+\subsection{Requisitos diferidos}
+\small
+\begin{tabularx}{\textwidth}{@{}P{1.2cm}X@{}}
+\toprule
+ID & Motivo del diferimiento\\ \midrule
+RF04 & Cotización presencial mientras se validan tarifas.\\
+RF05 & Recogida a domicilio requiere logística adicional.\\
+RF06 & Se conserva el pago presencial.\\
+RF08 & Se mantiene atención presencial para reclamos.\\
+RF12 & Control inicial mediante reporte manual.\\
+RC03 & Evaluación de usabilidad específica en una iteración posterior.\\
+RC06 & Confirmar demanda y ejecutar pruebas de carga antes de prometer 100 usuarios simultáneos.\\
+RC08 & Ampliar la cobertura de compatibilidad después de definir los equipos objetivo.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+
+\newpage
+\section{Conclusiones}
+La priorización muestra que las capacidades esenciales no siempre reciben el mayor puntaje de los participantes. El respaldo de datos y el rastreo, con prioridad alta, coinciden entre la votación y MoSCoW. En cambio, el historial, la capacidad de atención simultánea y la confirmación de entrega manifiestan diferencias que requieren discutir el alcance de la primera versión.
+
+La selección propuesta conserva las funciones indispensables, incorpora requisitos de disponibilidad, rendimiento y seguridad, y reconoce el historial como una preferencia relevante. Las funciones restantes pueden revisarse en una iteración posterior. Las clasificaciones empatadas de Kano se mantienen sin forzar una decisión y las respuestas cuestionables se reflejan en el conteo.
+
+La muestra comprende cinco respuestas Kano y tres votaciones válidas; su tamaño y la concentración de clientes en la votación limitan el alcance de la interpretación. Los votos, cálculos y resultados son reproducibles desde los CSV conservados en el repositorio.
+
 \section{Declaración de uso de inteligencia artificial}
+Se utilizó ChatGPT (GPT-6.2) para apoyo en la preparación y validación de los formularios, revisión del código de cálculo, tabulación de resultados, maquetación y compilación LaTeX, así como sugerencias para la comparación y la propuesta de priorización. Las respuestas corresponden a los participantes; los resultados se verificaron mediante los archivos CSV y los scripts de Python.
+
+\bibliographystyle{IEEEtran}
+\bibliography{referencias}
 \end{document}

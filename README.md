@@ -18,6 +18,7 @@
 | Evaluación práctica 01 | [EV-PRAC-01](EV-PRAC-01/) |
 | Evaluación práctica 02 | [EV-PRAC-02](EV-PRAC-02/) |
 | Trabajo autónomo individual 01 | [TA-IND-01](TA-IND-01/) |
+| TA-TAR-02 — Priorización de requisitos | [TA-TAR-02](TA-TAR-02/) |
 | Exposición grupal 02 | [GA-EXP-02 - SUM](GA-EXP-02%20-%20SUM/) |
 | Taller de casos de uso del PFC | [FORM-TL-03](PFC/FORM-TL-03/) |
 
@@ -109,3 +110,11 @@ El directorio FORM-TL-03 contiene el informe, código fuente, diagramas UML, evi
 ## Protección de información
 
 No se publican consentimientos firmados, grabaciones originales ni datos personales de los participantes.
+
+
+## TA-TAR-02 — SUM
+
+- **Dominio 22:** Agencia de encomiendas: envíos, rastreo y entregas.
+- **Modalidad:** individual; paralelo A.
+- **Fecha límite de commits:** 16 de diciembre de 2026, 23:59.
+- [Informe PDF](TA-TAR-02/main.pdf) · [Código LaTeX](TA-TAR-02/main.tex) · [Instrucciones de compilación](TA-TAR-02/README.md) · [Datos](TA-TAR-02/datos/) · [Manifiesto](TA-TAR-02/evidencias/MANIFIESTO.md).

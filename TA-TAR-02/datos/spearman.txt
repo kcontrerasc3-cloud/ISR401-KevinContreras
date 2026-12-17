@@ -1,0 +1,4 @@
+Participantes: 3
+Modo: votos válidos
+Total analizado: 300
+Spearman rho: 0.16390788
